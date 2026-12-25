@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Maze Solver: Random mazes, solved by a robot. C.">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.robot{offset-path:path('M9 9V51H23V9H51V51H37V23');animation:robot 6s ease-in-out infinite alternate}@keyframes robot{from{offset-distance:0%}to{offset-distance:100%}}
+.edge{stroke-dasharray:70 878;animation:edge 7s linear infinite}@keyframes edge{to{stroke-dashoffset:-948}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1.5" y="1.5" width="317" height="167" rx="14" fill="#08060d" stroke="#4a2a68" stroke-width="2"/>
+<rect class="edge" x="1.5" y="1.5" width="317" height="167" rx="14" fill="none" stroke="#ff5fae" stroke-width="2.5"/>
+<g transform="translate(20 20)"><path d="M2 2H58V58H2ZM16 2V44M30 58V16H44V44" fill="none" stroke="#8a4de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle class="robot" r="4.5" fill="#ff5fae"/></g>
+<text x="300" y="36" text-anchor="end" font-size="14" fill="#6cd6ee">C</text>
+<text x="20" y="116" font-size="20" font-weight="700" fill="#ff78b8">Maze Solver</text>
+<text x="20" y="143" font-size="14.5" fill="#d9cfe6">Random mazes, solved by a robot</text>
+</svg>

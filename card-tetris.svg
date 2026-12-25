@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Tetris Autoplayer: Plays itself, two pieces ahead. Python.">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.drop{animation:drop 3.6s cubic-bezier(.5,0,.8,.6) infinite}@keyframes drop{0%{transform:translateY(-34px);opacity:0}15%{opacity:1}55%,88%{transform:none;opacity:1}100%{opacity:0}}
+.edge{stroke-dasharray:70 878;animation:edge 7s linear infinite}@keyframes edge{to{stroke-dashoffset:-948}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1.5" y="1.5" width="317" height="167" rx="14" fill="#08060d" stroke="#4a2a68" stroke-width="2"/>
+<rect class="edge" x="1.5" y="1.5" width="317" height="167" rx="14" fill="none" stroke="#ff5fae" stroke-width="2.5"/>
+<g transform="translate(20 20)"><rect x="0" y="47" width="13" height="13" rx="2.5" fill="#8a4de0"/><rect x="15" y="47" width="13" height="13" rx="2.5" fill="#8a4de0"/><rect x="45" y="47" width="13" height="13" rx="2.5" fill="#8a4de0"/><rect x="0" y="32" width="13" height="13" rx="2.5" fill="#8a4de0"/><g class="drop"><rect x="30" y="47" width="13" height="13" rx="2.5" fill="#ff5fae"/><rect x="15" y="32" width="13" height="13" rx="2.5" fill="#ff5fae"/><rect x="30" y="32" width="13" height="13" rx="2.5" fill="#ff5fae"/><rect x="45" y="32" width="13" height="13" rx="2.5" fill="#ff5fae"/></g></g>
+<text x="300" y="36" text-anchor="end" font-size="14" fill="#6cd6ee">Python</text>
+<text x="20" y="116" font-size="20" font-weight="700" fill="#ff78b8">Tetris Autoplayer</text>
+<text x="20" y="143" font-size="14.5" fill="#d9cfe6">Plays itself, two pieces ahead</text>
+</svg>
