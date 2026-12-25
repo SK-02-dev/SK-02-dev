@@ -16,9 +16,10 @@ from html import escape
 
 # ---------- settings ----------
 NAME = "Shakthi"
-LINES = [
-    ("Computer Science @ UCL"),
+SUBTITLE = "Computer Science @ UCL"
+LINES = [  # keep the right-hand side under about 24 characters
     ("Languages: ", "Python, C, C#"),
+    ("Interests: ", "AI, algorithms, cybersecurity"),
 ]
 BACKGROUND = "#08060d"
 BASE, MIDDLE, TIP = (134, 52, 204), (255, 70, 158), (255, 205, 230)  # petal colours, bottom to top
@@ -157,16 +158,17 @@ def styles():
 
 
 def info():
-    y = 194
-    out = f'<text x="64" y="{y}" fill="#ff78b8" style="font-size:44px">{escape(NAME)}</text>'
-    out += f'<path d="M64 {y + 21}h300" stroke="#5c3c78" stroke-width="2"/>'
-    y += 60
+    y = 172
+    out = f'<text x="64" y="{y}" fill="#ff78b8" style="font-size:46px">{escape(NAME)}</text>'
+    out += f'<text x="64" y="{y + 36}" fill="#f0e6f6" style="font-size:20px;font-weight:500">{escape(SUBTITLE)}</text>'
+    out += f'<path d="M64 {y + 58}h300" stroke="#5c3c78" stroke-width="2"/>'
+    y += 94
     for label, value in LINES:
-        out += (f'<text x="64" y="{y}" fill="#be82ff" style="font-size:19px">{escape(label)}</text>'
-                f'<text x="168" y="{y}" fill="#e2daec" style="font-size:19px;font-weight:500">{escape(value)}</text>')
-        y += 33
-    out += f'<text x="64" y="{y + 15}" fill="#6cd6ee" style="font-size:20px">&gt;</text>'
-    return out + f'<rect class="cursor" x="86" y="{y - 2}" width="10" height="20" fill="#ff78b8"/>'
+        out += (f'<text x="64" y="{y}" fill="#be82ff" style="font-size:17px">{escape(label)}:</text>'
+                f'<text x="184" y="{y}" fill="#e2daec" style="font-size:17px;font-weight:500">{escape(value)}</text>')
+        y += 32
+    out += f'<text x="64" y="{y + 10}" fill="#6cd6ee" style="font-size:19px">&gt;</text>'
+    return out + f'<rect class="cursor" x="84" y="{y - 6}" width="10" height="19" fill="#ff78b8"/>'
 
 
 def build(count):
@@ -185,7 +187,7 @@ def build(count):
                 waves += (f'<text x="{CENTRE + x}" y="{WATER + row}" fill="#6eceeb" '
                           f'fill-opacity="{strength * (1 - (x / reach) ** 2):.2f}">~</text>')
     gaps = "".join(f'<path d="M500 {y}H{WIDTH}"/>' for y in range(WATER - 18, HEIGHT + 18, 18))
-    label = f"{NAME}. " + ". ".join(f"{a} {b}" for a, b in LINES)
+    label = f"{NAME}, {SUBTITLE}. " + ". ".join(f"{a}: {b}" for a, b in LINES)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="An animated pink lotus made of code characters above still water. {escape(label)}.">
 <style>{styles()}</style>
 <defs>
