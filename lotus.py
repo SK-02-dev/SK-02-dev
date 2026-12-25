@@ -1,4 +1,4 @@
-"""Draws lotus.svg: an animated lotus made of code characters.
+"""Draws lotus.svg, an animated lotus made of code characters, and a card for each project.
 
 Every GitHub contribution in the last year adds one firefly around the flower.
 
@@ -17,16 +17,21 @@ from html import escape
 # ---------- settings ----------
 NAME = "Shakthi"
 SUBTITLE = "Computer Science @ UCL"
-LINES = [  # keep the right-hand side under about 24 characters
-    ("Languages: ", "Python, C, C#"),
-    ("Interests: ", "AI, algorithms, cybersecurity"),
+LINES = [  # each line needs a label and a value; up to 4 lines fit
+    ("Languages", "Python, C, C#"),
+    ("Interests", "AI, algorithms, cybersecurity"),
+]
+PROJECTS = [  # file name, title, description, language, icon
+    ("card-tetris.svg", "Tetris Autoplayer", "Plays itself, two pieces ahead", "Python", "blocks"),
+    ("card-maze.svg", "Maze Solver", "Random mazes, solved by a robot", "C", "maze"),
+    ("card-clock.svg", "Arduino Clock", "Wi-Fi clock, two displays", "C++", "clock"),
 ]
 BACKGROUND = "#08060d"
 BASE, MIDDLE, TIP = (134, 52, 204), (255, 70, 158), (255, 205, 230)  # petal colours, bottom to top
 SECONDS = 9          # time for the lotus to close and open again
 CLOSED = 0.50        # how far it closes: 0 = tight bud, 1 = never closes
-WIDTH, HEIGHT = 1200, 540
-CENTRE, WATER = 838, 396
+WIDTH, HEIGHT = 1000, 540
+CENTRE, WATER = 704, 396
 MAX_FIREFLIES = 60  # stops the picture getting too busy
 
 # Each petal: angle from vertical, length, half-width, curve, x offset, brightness.
@@ -120,7 +125,7 @@ def fireflies(count):
         x, y = CENTRE + math.cos(angle) * 292 * away, WATER - 20 - math.sin(angle) * 300 * away
         gap = 62 if len(placed) < 25 else 24
         tries = 0
-        while tries < 40 and (y < 18 or x > WIDTH - 14 or any(math.dist((x, y), q) < gap for q in placed)):
+        while tries < 40 and (y < 18 or x > WIDTH - 14 or (x < 450 and y > 105) or any(math.dist((x, y), q) < gap for q in placed)):
             angle, away, tries = spots.uniform(-.05, math.pi + .05), spots.uniform(.98, 1.32), tries + 1
             x, y = CENTRE + math.cos(angle) * 292 * away, WATER - 20 - math.sin(angle) * 300 * away
         x, y = min(x, WIDTH - 14), max(y, 18)
@@ -158,17 +163,17 @@ def styles():
 
 
 def info():
-    y = 172
-    out = f'<text x="64" y="{y}" fill="#ff78b8" style="font-size:46px">{escape(NAME)}</text>'
-    out += f'<text x="64" y="{y + 36}" fill="#f0e6f6" style="font-size:20px;font-weight:500">{escape(SUBTITLE)}</text>'
-    out += f'<path d="M64 {y + 58}h300" stroke="#5c3c78" stroke-width="2"/>'
-    y += 94
+    y = 208 - 25 * len(LINES)
+    out = f'<text x="36" y="{y}" fill="#ff78b8" style="font-size:52px">{escape(NAME)}</text>'
+    out += f'<text x="37" y="{y + 38}" fill="#f0e6f6" style="font-size:21px;font-weight:500">{escape(SUBTITLE)}</text>'
+    out += f'<path d="M37 {y + 62}h290" stroke="#5c3c78" stroke-width="2"/>'
+    y += 96
     for label, value in LINES:
-        out += (f'<text x="64" y="{y}" fill="#be82ff" style="font-size:17px">{escape(label)}:</text>'
-                f'<text x="184" y="{y}" fill="#e2daec" style="font-size:17px;font-weight:500">{escape(value)}</text>')
-        y += 32
-    out += f'<text x="64" y="{y + 10}" fill="#6cd6ee" style="font-size:19px">&gt;</text>'
-    return out + f'<rect class="cursor" x="84" y="{y - 6}" width="10" height="19" fill="#ff78b8"/>'
+        out += (f'<text x="37" y="{y}" fill="#be82ff" style="font-size:15px">{escape(label)}</text>'
+                f'<text x="37" y="{y + 24}" fill="#e2daec" style="font-size:18px;font-weight:500">{escape(value)}</text>')
+        y += 58
+    out += f'<text x="37" y="{y + 6}" fill="#6cd6ee" style="font-size:19px">&gt;</text>'
+    return out + f'<rect class="cursor" x="57" y="{y - 10}" width="10" height="19" fill="#ff78b8"/>'
 
 
 def build(count):
@@ -176,7 +181,7 @@ def build(count):
     stars = ""
     for _ in range(34):
         x, y = rng.randint(20, WIDTH - 20), rng.randint(16, 330)
-        if (x < 500 and y > 110) or abs(x - CENTRE) < 300 - y * .1 and y > 70:
+        if (x < 430 and y > 110) or abs(x - CENTRE) < 300 - y * .1 and y > 70:
             continue  # keep the words and the flower clear
         stars += (f'<text class="star" style="animation-delay:-{rng.uniform(0, 4):.1f}s" x="{x}" y="{y}" '
                   f'fill="#beaae1" fill-opacity=".6">{rng.choice("..+")}</text>')
@@ -186,7 +191,7 @@ def build(count):
             if math.sin(x / 21 + row) + .5 * math.sin(x / 8.3) > .35:
                 waves += (f'<text x="{CENTRE + x}" y="{WATER + row}" fill="#6eceeb" '
                           f'fill-opacity="{strength * (1 - (x / reach) ** 2):.2f}">~</text>')
-    gaps = "".join(f'<path d="M500 {y}H{WIDTH}"/>' for y in range(WATER - 18, HEIGHT + 18, 18))
+    gaps = "".join(f'<path d="M0 {y}H{WIDTH}"/>' for y in range(WATER - 18, HEIGHT + 18, 18))
     label = f"{NAME}, {SUBTITLE}. " + ". ".join(f"{a}: {b}" for a, b in LINES)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="An animated pink lotus made of code characters above still water. {escape(label)}.">
 <style>{styles()}</style>
@@ -196,19 +201,60 @@ def build(count):
 <radialGradient id="pink"><stop offset="0" stop-color="#ff8cc8" stop-opacity=".85"/><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/></radialGradient>
 <radialGradient id="blue"><stop offset="0" stop-color="#8fe6ff" stop-opacity=".75"/><stop offset="1" stop-color="#3dbdff" stop-opacity="0"/></radialGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="water"><rect x="480" y="{WATER}" width="720" height="{HEIGHT - WATER}" fill="url(#fade)"/></mask>
+<mask id="water"><rect x="0" y="{WATER}" width="{WIDTH}" height="{HEIGHT - WATER}" fill="url(#fade)"/></mask>
 <clipPath id="air"><rect width="{WIDTH}" height="{WATER}"/></clipPath>
 <g id="lotus">{petals}</g>
 </defs>
 <rect width="{WIDTH}" height="{HEIGHT}" fill="{BACKGROUND}"/>
 {stars}
-<ellipse class="halo" cx="{CENTRE}" cy="265" rx="350" ry="245" fill="url(#halo)"/>
+<ellipse class="halo" cx="{CENTRE}" cy="265" rx="320" ry="245" fill="url(#halo)"/>
 <g mask="url(#water)"><g transform="translate({CENTRE} {WATER + 2}) scale(1 -.62)"><g class="mirror"><use href="#lotus"/></g></g>
 <g class="ripple" stroke="{BACKGROUND}" stroke-width="5">{gaps}</g></g>
 <g class="wave">{waves}</g>
 <g clip-path="url(#air)"><g transform="translate({CENTRE} {WATER - 8})"><g class="float"><use href="#lotus"/></g></g></g>
 {fireflies(count)}
 <g class="info">{info()}</g>
+</svg>
+'''
+
+
+def icon(kind):
+    """A small moving picture for each card, drawn in a 60 x 60 space."""
+    if kind == "blocks":
+        def block(x, y, fill):
+            return f'<rect x="{x}" y="{y}" width="13" height="13" rx="2.5" fill="{fill}"/>'
+        floor = "".join(block(x, 47, "#8a4de0") for x in (0, 15, 45)) + block(0, 32, "#8a4de0")
+        piece = "".join(block(x, y, "#ff5fae") for x, y in ((30, 47), (15, 32), (30, 32), (45, 32)))
+        return (floor + f'<g class="drop">{piece}</g>',
+                ".drop{animation:drop 3.6s cubic-bezier(.5,0,.8,.6) infinite}"
+                "@keyframes drop{0%{transform:translateY(-34px);opacity:0}15%{opacity:1}55%,88%{transform:none;opacity:1}100%{opacity:0}}")
+    if kind == "maze":
+        walls = "M2 2H58V58H2ZM16 2V44M30 58V16H44V44"
+        route = "M9 9V51H23V9H51V51H37V23"
+        return (f'<path d="{walls}" fill="none" stroke="#8a4de0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<circle class="robot" r="4.5" fill="#ff5fae"/>',
+                f".robot{{offset-path:path('{route}');animation:robot 6s ease-in-out infinite alternate}}"
+                "@keyframes robot{from{offset-distance:0%}to{offset-distance:100%}}")
+    ticks = "".join(f'<path d="M30 6v4" transform="rotate({a} 30 30)" stroke="#ffb3dc" stroke-width="2"/>' for a in range(0, 360, 90))
+    return ('<circle cx="30" cy="30" r="27" fill="none" stroke="#8a4de0" stroke-width="3"/>' + ticks +
+            '<g stroke-linecap="round" stroke-width="3"><path class="hour" d="M30 30V19" stroke="#ffd0e8"/>'
+            '<path class="minute" d="M30 30V12" stroke="#ff5fae"/></g><circle cx="30" cy="30" r="3" fill="#ff5fae"/>',
+            ".hour,.minute{transform-origin:30px 30px;animation:turn 48s linear infinite}.minute{animation-duration:4s}"
+            "@keyframes turn{to{transform:rotate(360deg)}}")
+
+
+def card(title, description, language, kind):
+    picture, css = icon(kind)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="{escape(title)}: {escape(description)}. {escape(language)}.">
+<style>text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}}{css}
+.edge{{stroke-dasharray:70 878;animation:edge 7s linear infinite}}@keyframes edge{{to{{stroke-dashoffset:-948}}}}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<rect x="1.5" y="1.5" width="317" height="167" rx="14" fill="{BACKGROUND}" stroke="#4a2a68" stroke-width="2"/>
+<rect class="edge" x="1.5" y="1.5" width="317" height="167" rx="14" fill="none" stroke="#ff5fae" stroke-width="2.5"/>
+<g transform="translate(20 20)">{picture}</g>
+<text x="300" y="36" text-anchor="end" font-size="14" fill="#6cd6ee">{escape(language)}</text>
+<text x="20" y="116" font-size="20" font-weight="700" fill="#ff78b8">{escape(title)}</text>
+<text x="20" y="143" font-size="14.5" fill="#d9cfe6">{escape(description)}</text>
 </svg>
 '''
 
@@ -223,3 +269,6 @@ if __name__ == "__main__":
     with open("lotus.svg", "w", encoding="utf-8") as f:
         f.write(build(total))
     print(f"Saved lotus.svg with {min(total, MAX_FIREFLIES)} fireflies")
+    for file, *details in PROJECTS:
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(card(*details))
