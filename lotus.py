@@ -15,11 +15,10 @@ import urllib.request
 from html import escape
 
 # ---------- settings ----------
-NAME = "shakthi"
+NAME = "Shakthi"
 LINES = [
-    ("studies", "computer science @ ucl"),
-    ("writes", "python, c, c#"),
-    ("builds", "game ai, mazes, clocks"),
+    ("Computer Science @ UCL"),
+    ("Languages: ", "Python, C, C#"),
 ]
 BACKGROUND = "#08060d"
 BASE, MIDDLE, TIP = (134, 52, 204), (255, 70, 158), (255, 205, 230)  # petal colours, bottom to top
